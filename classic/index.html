@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="color-scheme" content="only light" />
+<meta name="darkreader-lock" />
+<title>민준 ♥ 서연 결혼합니다</title>
+<meta property="og:title" content="민준 ♥ 서연 결혼합니다" />
+<meta property="og:description" content="2027년 10월 16일 토요일 오전 11시, OO웨딩홀 그랜드홀" />
+<meta property="og:image" content="https://naturalflavo.github.io/mobile-wedding-invitation/photos/main.jpg" />
+<meta property="og:url" content="https://naturalflavo.github.io/mobile-wedding-invitation/classic/" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Allura&display=swap" rel="stylesheet" />
+<style>
+  :root { color-scheme: only light; }
+  :root {
+    --theme: #ff8585;
+    --theme-bg: #ffe7e7;
+    --alt: #c28080;
+    --ink: #3d3535;
+    --ink-soft: #9a8888;
+    --line: #f3dede;
+    --card: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Gowun Batang", serif;
+    background: var(--theme-bg);
+    color: var(--ink);
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  /* 꽃잎 캔버스 */
+  #petals { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+
+  .card-view { position: relative; z-index: 1; max-width: 430px; margin: 0 auto; padding: 14px 12px calc(48px + env(safe-area-inset-bottom)); }
+  .card {
+    background: var(--card); border-radius: 20px; padding: 44px 26px;
+    margin-bottom: 14px; text-align: center;
+    box-shadow: 0 6px 20px rgba(194, 128, 128, .14);
+  }
+  h2.english {
+    font-family: "Allura", cursive; font-weight: 400;
+    color: var(--theme); font-size: 40px; line-height: 1.2; margin-bottom: 18px;
+  }
+  .fade { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }
+  .fade.show { opacity: 1; transform: none; }
+
+  /* ---------- 커버 ---------- */
+  .cover .wedding-date {
+    display: flex; justify-content: center; align-items: center; gap: 14px;
+    font-size: 24px; margin-top: 6px;
+  }
+  .cover .wedding-date .divider { width: 1px; height: 14px; background: var(--ink); opacity: .55; }
+  .cover .day-of-week { font-size: 15px; color: var(--ink-soft); margin: 2px 0 20px; letter-spacing: 1px; }
+  .cover .image-wrapper { border-radius: 14px; overflow: hidden; margin-bottom: 22px; }
+  .cover .image-wrapper img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  .cover .subtitle { font-family: "Allura", cursive; font-size: 24px; color: var(--alt); line-height: 1.4; }
+  .cover .names {
+    display: flex; justify-content: center; align-items: center; gap: 14px;
+    font-size: 22px; margin: 8px 0 16px;
+  }
+  .cover .names .divider { width: 1px; height: 14px; background: var(--ink); opacity: .55; }
+  .cover .info { font-size: 14px; color: var(--ink-soft); }
+
+  /* ---------- 인사말 ---------- */
+  .invitation .content { font-size: 15px; }
+  .invitation .break { height: 22px; }
+  .invitation .name { font-size: 15px; margin: 4px 0; }
+  .invitation .relation { color: var(--ink-soft); font-size: 13.5px; margin: 0 6px; }
+  .contact-btn {
+    margin-top: 26px; display: inline-block; border: none; cursor: pointer;
+    background: var(--theme); color: #fff; font-family: inherit; font-size: 14px;
+    padding: 11px 34px; border-radius: 24px;
+  }
+  .contacts { display: none; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+  .contacts.open { display: grid; }
+  .contact-card { background: #fff6f6; border: 1px solid var(--line); border-radius: 14px; padding: 16px 10px; }
+  .contact-card .who { font-size: 12px; color: var(--ink-soft); }
+  .contact-card .name { font-size: 15px; margin: 2px 0 10px; }
+  .contact-card .btns { display: flex; justify-content: center; gap: 10px; }
+  .contact-card .btns a {
+    width: 38px; height: 38px; border-radius: 50%; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #fff; border: 1px solid var(--line); font-size: 15px;
+  }
+
+  /* ---------- 달력 ---------- */
+  .cal-title { font-size: 16px; margin-bottom: 2px; }
+  .cal-sub { font-size: 13px; color: var(--ink-soft); margin-bottom: 18px; }
+  table.cal { width: 100%; border-collapse: collapse; }
+  .cal th { font-size: 11px; font-weight: 400; color: var(--ink-soft); padding: 6px 0; }
+  .cal th.sun, .cal td.sun { color: var(--theme); }
+  .cal td { font-size: 13.5px; padding: 8px 0; text-align: center; width: 14.28%; }
+  .cal td.dday span {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--theme); color: #fff;
+  }
+  .countdown { display: flex; justify-content: center; gap: 12px; margin-top: 22px; }
+  .cd-item { min-width: 56px; padding: 10px 6px; border-radius: 12px; background: #fff6f6; border: 1px solid var(--line); }
+  .cd-item b { display: block; font-size: 19px; font-weight: 700; }
+  .cd-item small { font-size: 10px; color: var(--ink-soft); letter-spacing: 1px; }
+  .dday-msg { margin-top: 18px; font-size: 13.5px; color: var(--ink-soft); }
+  .dday-msg b { color: var(--theme); font-weight: 700; }
+
+  /* ---------- 갤러리 (페이지형 격자) ---------- */
+  .gal-wrap { position: relative; }
+  .gal-viewport { overflow: hidden; }
+  .gal-track {
+    display: flex; transition: transform .4s cubic-bezier(.4, 0, .2, 1);
+  }
+  .gal-page {
+    flex: 0 0 100%; display: grid;
+    grid-template-columns: repeat(3, 1fr); gap: 6px;
+    align-content: start;
+  }
+  .gal-page img {
+    width: 100%; aspect-ratio: 1; object-fit: cover;
+    border-radius: 6px; display: block; cursor: pointer;
+    transition: opacity .25s ease;
+  }
+  .gal-page img:active { opacity: .7; }
+  .gal-nav {
+    display: flex; align-items: center; justify-content: center;
+    gap: 16px; margin-top: 16px;
+  }
+  .gal-nav button {
+    width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line);
+    background: transparent; color: inherit; font-size: 17px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; line-height: 1;
+  }
+  .gal-nav button:disabled { opacity: .3; cursor: default; }
+  .gal-page-num { font-size: 12.5px; opacity: .7; min-width: 46px; text-align: center; }
+  .lightbox {
+    position: fixed; inset: 0; z-index: 80; background: rgba(0, 0, 0, .94);
+    display: none; align-items: center; justify-content: center;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 94vw; max-height: 84vh; object-fit: contain;
+    border-radius: 6px; user-select: none;
+  }
+  .lb-close, .lb-prev, .lb-next {
+    position: absolute; border: none; cursor: pointer; color: #fff;
+    background: rgba(255, 255, 255, .12); backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center; line-height: 1;
+  }
+  .lb-close {
+    top: calc(16px + env(safe-area-inset-top)); right: 16px;
+    width: 38px; height: 38px; border-radius: 50%; font-size: 20px;
+  }
+  .lb-prev, .lb-next {
+    top: 50%; transform: translateY(-50%);
+    width: 42px; height: 42px; border-radius: 50%; font-size: 24px;
+  }
+  .lb-prev { left: 12px; }
+  .lb-next { right: 12px; }
+  .lb-count {
+    position: absolute; bottom: calc(22px + env(safe-area-inset-bottom));
+    left: 0; right: 0; text-align: center; color: #fff; font-size: 13px; opacity: .8;
+  }
+
+  /* ---------- 오시는 길 ---------- */
+  .venue-name { font-size: 16.5px; margin-bottom: 2px; }
+  .venue-addr { font-size: 13.5px; color: var(--ink-soft); margin-bottom: 20px; }
+  .map-embed {
+    width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: 12px;
+    background: #fff6f6; margin-bottom: 14px; display: block;
+  }
+  .map-btns { display: flex; gap: 8px; }
+  .map-btns a {
+    flex: 1; padding: 11px 0; border-radius: 10px; text-decoration: none;
+    font-size: 13px; color: var(--ink); background: #fff6f6; border: 1px solid var(--line);
+  }
+  .transport { margin-top: 26px; text-align: left; font-size: 13.5px; }
+  .transport dt { color: var(--theme); font-size: 12.5px; letter-spacing: 1px; margin-top: 14px; }
+  .transport dd { color: var(--ink-soft); margin-top: 2px; }
+
+  /* ---------- 마음 전하실 곳 ---------- */
+  .acc-note { font-size: 13.5px; color: var(--ink-soft); margin-bottom: 24px; }
+  details.acc { background: #fff6f6; border: 1px solid var(--line); border-radius: 14px; margin-bottom: 12px; overflow: hidden; }
+  details.acc summary {
+    padding: 14px 20px; cursor: pointer; list-style: none;
+    font-size: 14.5px; display: flex; justify-content: space-between; align-items: center;
+  }
+  details.acc summary::after { content: "▾"; color: var(--ink-soft); font-size: 12px; transition: transform .3s; }
+  details.acc[open] summary::after { transform: rotate(180deg); }
+  .acc-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 13px 20px; border-top: 1px solid var(--line); font-size: 13.5px;
+    text-align: left; gap: 10px; background: #fff;
+  }
+  .acc-row .info small { display: block; color: var(--ink-soft); font-size: 12px; }
+  .copy-btn {
+    flex-shrink: 0; border: none; background: var(--theme); color: #fff;
+    font-family: inherit; font-size: 12px; padding: 7px 14px; border-radius: 20px; cursor: pointer;
+  }
+
+  /* ---------- 푸터 ---------- */
+  .share-card { padding: 30px 26px; }
+  .share-btn {
+    display: inline-block; border: 1px solid var(--line); cursor: pointer;
+    background: #fff6f6; color: var(--ink); font-family: inherit; font-size: 13px;
+    padding: 12px 28px; border-radius: 24px;
+  }
+  .footer-names { margin-top: 16px; font-size: 12px; color: var(--ink-soft); }
+
+  /* 배경음악 버튼 */
+  .bgm-btn {
+    position: fixed; top: calc(14px + env(safe-area-inset-top)); right: 14px; z-index: 40;
+    width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .85); color: #ff8585; font-size: 16px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; line-height: 1;
+    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  }
+  .bgm-btn.off { opacity: .65; }
+  .bgm-btn.off::after {
+    content: ""; position: absolute; width: 22px; height: 1.5px; background: #ff8585;
+    transform: rotate(-45deg); border-radius: 2px;
+  }
+  .bgm-credit { margin-top: 12px; font-size: 10px; color: var(--ink-soft); opacity: .75; letter-spacing: .3px; }
+
+  /* 토스트 */
+  #toast {
+    position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: rgba(61, 53, 53, .92); color: #fff; font-size: 13px;
+    padding: 11px 22px; border-radius: 24px; opacity: 0; pointer-events: none;
+    transition: opacity .3s, transform .3s; white-space: nowrap; z-index: 99;
+  }
+  #toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+<link rel="preload" as="image" href="../photos/main.webp" />
+</head>
+<body>
+<audio id="bgm" src="../music/classic.m4a" loop preload="none"></audio>
+<button class="bgm-btn off" id="bgmBtn" aria-label="배경음악 켜기/끄기">♪</button>
+<canvas id="petals"></canvas>
+<div class="card-view">
+
+  <!-- 커버 -->
+  <section class="card cover fade">
+    <div class="wedding-date" id="coverDate"></div>
+    <div class="day-of-week" id="coverDow"></div>
+    <div class="image-wrapper">
+      <img src="../photos/main.webp" alt="김민준과 이서연" />
+    </div>
+    <div class="subtitle">Save the date for the wedding of</div>
+    <div class="names">
+      <span id="groomName"></span>
+      <div class="divider"></div>
+      <span id="brideName"></span>
+    </div>
+    <p class="info" id="coverInfo"></p>
+    <p class="info" id="coverPlace"></p>
+  </section>
+
+  <!-- 인사말 -->
+  <section class="card invitation fade">
+    <h2 class="english">Invitation</h2>
+    <div class="content">시월의 맑은 토요일 아침,</div>
+    <div class="content">소중한 분들을 모시고</div>
+    <div class="content">저희 두 사람, 하나의 약속을 하려 합니다.</div>
+    <div class="break"></div>
+    <div class="content">기쁜 날은 함께 웃어 두 배로,</div>
+    <div class="content">힘든 날은 나누어 절반으로.</div>
+    <div class="content">그렇게 사는 부부가 되겠습니다.</div>
+    <div class="break"></div>
+    <div class="content">오셔서 저희의 시작을 지켜봐 주세요.</div>
+    <div class="break"></div>
+    <div id="parents"></div>
+    <button class="contact-btn" id="contactToggle">연락하기</button>
+    <div class="contacts" id="contacts"></div>
+  </section>
+
+  <!-- 달력 -->
+  <section class="card fade">
+    <h2 class="english">Wedding Day</h2>
+    <p class="cal-title" id="calTitle"></p>
+    <p class="cal-sub" id="calSub"></p>
+    <table class="cal">
+      <thead>
+        <tr><th class="sun">일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr>
+      </thead>
+      <tbody id="calBody"></tbody>
+    </table>
+    <div class="countdown" id="countdown"></div>
+    <p class="dday-msg" id="ddayMsg"></p>
+  </section>
+
+  <!-- 갤러리 -->
+  <section class="card fade">
+    <h2 class="english">Gallery</h2>
+    <div class="gal-wrap">
+      <div class="gal-viewport">
+        <div class="gal-track" id="galTrack"></div>
+      </div>
+      <div class="gal-nav">
+        <button id="galPrev" aria-label="이전 사진들">‹</button>
+        <span class="gal-page-num" id="galNum"></span>
+        <button id="galNext" aria-label="다음 사진들">›</button>
+      </div>
+    </div>
+    <div id="galSource" hidden>
+        <img src="../photos/gallery/p01.webp" alt="" loading="lazy" data-i="0" />
+        <img src="../photos/gallery/p02.webp" alt="" loading="lazy" data-i="1" />
+        <img src="../photos/gallery/p03.webp" alt="" loading="lazy" data-i="2" />
+        <img src="../photos/gallery/p04.webp" alt="" loading="lazy" data-i="3" />
+        <img src="../photos/gallery/p05.webp" alt="" loading="lazy" data-i="4" />
+        <img src="../photos/gallery/p06.webp" alt="" loading="lazy" data-i="5" />
+        <img src="../photos/gallery/p07.webp" alt="" loading="lazy" data-i="6" />
+        <img src="../photos/gallery/p08.webp" alt="" loading="lazy" data-i="7" />
+        <img src="../photos/gallery/p09.webp" alt="" loading="lazy" data-i="8" />
+        <img src="../photos/gallery/p10.webp" alt="" loading="lazy" data-i="9" />
+        <img src="../photos/gallery/p11.webp" alt="" loading="lazy" data-i="10" />
+        <img src="../photos/gallery/p12.webp" alt="" loading="lazy" data-i="11" />
+        <img src="../photos/gallery/p13.webp" alt="" loading="lazy" data-i="12" />
+        <img src="../photos/gallery/p14.webp" alt="" loading="lazy" data-i="13" />
+        <img src="../photos/gallery/p15.webp" alt="" loading="lazy" data-i="14" />
+        <img src="../photos/gallery/p16.webp" alt="" loading="lazy" data-i="15" />
+        <img src="../photos/gallery/p17.webp" alt="" loading="lazy" data-i="16" />
+        <img src="../photos/gallery/p18.webp" alt="" loading="lazy" data-i="17" />
+        <img src="../photos/gallery/p19.webp" alt="" loading="lazy" data-i="18" />
+    </div>
+    <div class="lightbox" id="lightbox">
+      <button class="lb-close" id="lbClose" aria-label="닫기">✕</button>
+      <button class="lb-prev" id="lbPrev" aria-label="이전 사진">‹</button>
+      <img id="lbImg" src="" alt="" />
+      <button class="lb-next" id="lbNext" aria-label="다음 사진">›</button>
+      <p class="lb-count" id="lbCount"></p>
+    </div>
+  </section>
+
+  <!-- 오시는 길 -->
+  <section class="card fade">
+    <h2 class="english">Location</h2>
+    <p class="venue-name" id="venueName"></p>
+    <p class="venue-addr" id="venueAddr"></p>
+    <iframe class="map-embed" title="OO웨딩홀 지도"
+      loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div class="map-btns">
+      <a id="mapKakao" target="_blank" rel="noopener">카카오맵</a>
+      <a id="mapNaver" target="_blank" rel="noopener">네이버지도</a>
+      <a id="mapTmap" target="_blank" rel="noopener">티맵</a>
+    </div>
+    <dl class="transport">
+      <dt>지하철</dt>
+      <dd>1·2호선 시청역 5번 출구 도보 3분</dd>
+      <dt>버스</dt>
+      <dd>간선·지선 다수<br />시청 정류장 하차</dd>
+      <dt>자가용 · 주차</dt>
+      <dd>건물 지하주차장 이용<br />하객 2시간 무료</dd>
+    </dl>
+  </section>
+
+  <!-- 마음 전하실 곳 -->
+  <section class="card fade">
+    <h2 class="english">Thanks to</h2>
+    <p class="acc-note">
+      참석이 어려우신 분들을 위해<br />계좌번호를 기재하였습니다.<br />
+      너그러운 마음으로 양해 부탁드립니다.
+    </p>
+    <div id="accounts"></div>
+  </section>
+
+  <!-- 공유 -->
+  <section class="card share-card fade">
+    <button class="share-btn" id="shareBtn">🔗 청첩장 링크 복사하기</button>
+    <p class="footer-names" id="footerNames"></p>
+    <p class="bgm-credit">BGM: Echoes of Home — Scott Buckley (scottbuckley.com.au) / CC BY 4.0</p>
+  </section>
+
+</div>
+<div id="toast"></div>
+
+<script>
+/* ===================================================================
+   ★ 여기만 수정하면 됩니다 ★
+=================================================================== */
+const CONFIG = {
+  groom: { name: "김민준", father: "김영수", mother: "박미경", order: "장남", phone: "010-0000-0000" },
+  bride: { name: "이서연", father: "이정호", mother: "최은희", order: "차녀", phone: "010-0000-0000" },
+
+  // 예식 일시 (년, 월, 일, 시, 분)
+  date: new Date(2027, 9, 16, 11, 0),   // ※ 월은 0부터: 9 = 10월
+
+  venue: {
+    name: "OO웨딩홀 3층 그랜드홀",
+    addr: "서울특별시 중구 세종대로 110",
+    mapQuery: "서울특별시 중구 세종대로 110",           // 지도 앱 검색어
+  },
+
+  accounts: {
+    groom: [
+      { bank: "우리은행", num: "000-0000-0000-01", holder: "김민준" },
+      { bank: "우리은행", num: "000-0000-0000-02", holder: "김영수 (부)" },
+      { bank: "농협", num: "000-0000-0000-03", holder: "박미경 (모)" },
+    ],
+    bride: [
+      { bank: "새마을금고", num: "000-0000-0000-04", holder: "이서연" },
+      { bank: "국민은행", num: "000-0000-0000-05", holder: "이정호 (부)" },
+      { bank: "국민은행", num: "000-0000-0000-06", holder: "최은희 (모)" },
+    ],
+  },
+};
+/* =================================================================== */
+
+/* 꽃잎 낙하 효과 */
+(() => {
+  const canvas = document.getElementById("petals");
+  const ctx = canvas.getContext("2d");
+
+  const sprite = document.createElement("canvas");
+  sprite.width = 48; sprite.height = 40;
+  const sc = sprite.getContext("2d");
+  const grad = sc.createLinearGradient(0, 0, 48, 40);
+  grad.addColorStop(0, "rgba(255, 186, 200, .95)");
+  grad.addColorStop(1, "rgba(255, 140, 168, .9)");
+  sc.fillStyle = grad;
+  sc.beginPath();
+  sc.moveTo(24, 2);
+  sc.bezierCurveTo(40, 4, 46, 18, 42, 30);
+  sc.bezierCurveTo(36, 40, 14, 40, 8, 30);
+  sc.bezierCurveTo(2, 18, 10, 4, 24, 2);
+  sc.fill();
+
+  class Petal {
+    constructor() {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height * 2 - canvas.height;
+      this.init();
+    }
+    init() {
+      this.w = 22 + Math.random() * 14;
+      this.h = 18 + Math.random() * 9;
+      this.opacity = this.w / 70;
+      this.flip = Math.random() * Math.PI;
+      this.xs = 0.5 + Math.random() * 0.7;
+      this.ys = 0.35 + Math.random() * 0.4;
+      this.fs = 0.005 + Math.random() * 0.02;
+    }
+    tick() {
+      this.x += this.xs;
+      this.y += this.ys;
+      this.flip += this.fs;
+      if (this.y > canvas.height || this.x > canvas.width) {
+        this.init();
+        const r = Math.random() * (canvas.width + canvas.height);
+        if (r > canvas.width) { this.x = 0; this.y = r - canvas.width; }
+        else { this.x = r; this.y = -20; }
+      }
+      ctx.globalAlpha = this.opacity;
+      ctx.drawImage(sprite, this.x, this.y,
+        this.w * (0.6 + Math.abs(Math.cos(this.flip)) / 3),
+        this.h * (0.8 + Math.abs(Math.sin(this.flip)) / 5));
+    }
+  }
+
+  let petals = [];
+  const resize = () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    petals = Array.from({ length: 14 }, () => new Petal());
+  };
+  resize();
+  let rt;
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(resize, 200); });
+  (function loop() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    petals.forEach(p => p.tick());
+    requestAnimationFrame(loop);
+  })();
+})();
+
+const $ = (id) => document.getElementById(id);
+const d = CONFIG.date;
+const week = ["일", "월", "화", "수", "목", "금", "토"];
+const DOW_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const pad = (n) => String(n).padStart(2, "0");
+
+/* 커버 */
+$("coverDate").innerHTML = `${d.getFullYear()}<div class="divider"></div>${pad(d.getMonth() + 1)}<div class="divider"></div>${pad(d.getDate())}`;
+$("coverDow").textContent = DOW_EN[d.getDay()];
+$("groomName").textContent = CONFIG.groom.name;
+$("brideName").textContent = CONFIG.bride.name;
+const hour12 = d.getHours() > 12 ? d.getHours() - 12 : d.getHours();
+const ampm = d.getHours() >= 12 ? "오후" : "오전";
+$("coverInfo").textContent = `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 ${week[d.getDay()]}요일 ${ampm} ${hour12}시${d.getMinutes() ? " " + d.getMinutes() + "분" : ""}`;
+$("coverPlace").textContent = CONFIG.venue.name;
+$("footerNames").textContent = `${CONFIG.groom.name} ♥ ${CONFIG.bride.name}의 결혼식에 초대합니다`;
+
+/* 혼주 */
+$("parents").innerHTML = `
+  <div class="name">${CONFIG.groom.father} · ${CONFIG.groom.mother}<span class="relation">의 ${CONFIG.groom.order}</span><b>${CONFIG.groom.name.slice(1)}</b></div>
+  <div class="name">${CONFIG.bride.father} · ${CONFIG.bride.mother}<span class="relation">의 ${CONFIG.bride.order}</span><b>${CONFIG.bride.name.slice(1)}</b></div>`;
+
+/* 연락하기 토글 */
+$("contactToggle").addEventListener("click", () => {
+  $("contacts").classList.toggle("open");
+});
+$("contacts").innerHTML = [["신랑", CONFIG.groom], ["신부", CONFIG.bride]]
+  .map(([who, p]) => `
+  <div class="contact-card">
+    <p class="who">${who}</p>
+    <p class="name">${p.name}</p>
+    <div class="btns">
+      <a href="tel:${p.phone}" aria-label="${who}에게 전화">📞</a>
+      <a href="sms:${p.phone}" aria-label="${who}에게 문자">✉️</a>
+    </div>
+  </div>`).join("");
+
+/* 달력 */
+$("calTitle").textContent = `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 ${week[d.getDay()]}요일`;
+$("calSub").textContent = `${ampm} ${hour12}시 ${d.getMinutes() ? d.getMinutes() + "분" : ""}`;
+
+const first = new Date(d.getFullYear(), d.getMonth(), 1).getDay();
+const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+let html = "<tr>", cell = 0;
+for (let i = 0; i < first; i++) { html += "<td></td>"; cell++; }
+for (let day = 1; day <= last; day++) {
+  const cls = [cell % 7 === 0 ? "sun" : "", day === d.getDate() ? "dday" : ""].join(" ").trim();
+  html += `<td class="${cls}">${day === d.getDate() ? `<span>${day}</span>` : day}</td>`;
+  cell++;
+  if (cell % 7 === 0 && day !== last) html += "</tr><tr>";
+}
+html += "</tr>";
+$("calBody").innerHTML = html;
+
+/* 카운트다운 (숫자 텍스트만 갱신) */
+$("countdown").innerHTML = ["DAYS", "HOUR", "MIN", "SEC"]
+  .map((l) => `<div class="cd-item"><b>0</b><small>${l}</small></div>`).join("");
+const cdNums = $("countdown").querySelectorAll("b");
+function tick() {
+  const diff = d - new Date();
+  const t = Math.abs(diff);
+  const days = Math.floor(t / 864e5);
+  const vals = [days, Math.floor(t / 36e5) % 24, Math.floor(t / 6e4) % 60, Math.floor(t / 1e3) % 60];
+  vals.forEach((v, i) => {
+    const s = String(v);
+    if (cdNums[i].textContent !== s) cdNums[i].textContent = s;
+  });
+  const msg = `${CONFIG.groom.name.slice(1)} ♥ ${CONFIG.bride.name.slice(1)}의 결혼식이 <b>${days}일</b> ${diff < 0 ? "지났습니다" : "남았습니다"}.`;
+  if ($("ddayMsg").dataset.msg !== msg) {
+    $("ddayMsg").dataset.msg = msg;
+    $("ddayMsg").innerHTML = msg;
+  }
+}
+tick(); setInterval(tick, 1000);
+
+/* 오시는 길 */
+$("venueName").textContent = CONFIG.venue.name;
+$("venueAddr").textContent = CONFIG.venue.addr;
+const q = encodeURIComponent(CONFIG.venue.mapQuery);
+document.querySelector(".map-embed").src = `https://maps.google.com/maps?q=${q}&hl=ko&z=16&output=embed`;
+$("mapKakao").href = `https://map.kakao.com/link/search/${q}`;
+$("mapNaver").href = `https://map.naver.com/v5/search/${q}`;
+$("mapTmap").href = `https://tmap.life/route?goalname=${q}`;
+
+/* 계좌 */
+$("accounts").innerHTML = [["신랑측", CONFIG.accounts.groom], ["신부측", CONFIG.accounts.bride]]
+  .map(([title, list], i) => `
+  <details class="acc">
+    <summary>${title} 계좌번호</summary>
+    ${list.map(a => `
+      <div class="acc-row">
+        <div class="info">${a.bank} ${a.num}<small>${a.holder}</small></div>
+        <button class="copy-btn" data-copy="${a.bank} ${a.num} ${a.holder}">복사</button>
+      </div>`).join("")}
+  </details>`).join("");
+
+/* 복사 & 토스트 */
+let toastTimer;
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("on"), 2000);
+}
+async function copyText(text, msg) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand("copy"); ta.remove();
+  }
+  toast(msg);
+}
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".copy-btn");
+  if (btn) copyText(btn.dataset.copy, "계좌번호가 복사되었습니다");
+});
+$("shareBtn").addEventListener("click", () => copyText(location.href, "청첩장 링크가 복사되었습니다"));
+
+/* 배경 음악 */
+(() => {
+  const audio = document.getElementById("bgm");
+  const btn = document.getElementById("bgmBtn");
+  audio.volume = 0.5;
+  let wanted = true;
+  const sync = () => btn.classList.toggle("off", audio.paused);
+  const tryPlay = () => { if (wanted) audio.play().then(sync).catch(() => {}); };
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (audio.paused) { wanted = true; audio.play().then(sync).catch(() => {}); }
+    else { wanted = false; audio.pause(); }
+    sync();
+  });
+  audio.addEventListener("play", sync);
+  audio.addEventListener("pause", sync);
+  sync();
+  tryPlay();
+  const kick = () => tryPlay();
+  window.addEventListener("touchend", kick, { once: true });
+  window.addEventListener("click", kick, { once: true });
+})();
+
+/* 갤러리: 10장씩 페이지 + 라이트박스 */
+(() => {
+  const source = document.getElementById("galSource");
+  if (!source) return;
+  const srcs = [...source.querySelectorAll("img")].map(i => i.getAttribute("src"));
+  const PER = 12;
+  const pages = Math.ceil(srcs.length / PER);
+  const track = document.getElementById("galTrack");
+
+  track.innerHTML = Array.from({ length: pages }, (_, p) => {
+    const items = srcs.slice(p * PER, (p + 1) * PER)
+      .map((s, k) => `<img src="${s}" alt="" loading="lazy" data-i="${p * PER + k}" />`).join("");
+    return `<div class="gal-page">${items}</div>`;
+  }).join("");
+
+  let page = 0;
+  const num = document.getElementById("galNum");
+  const prev = document.getElementById("galPrev");
+  const next = document.getElementById("galNext");
+  const render = () => {
+    track.style.transform = `translateX(-${page * 100}%)`;
+    num.textContent = `${page + 1} / ${pages}`;
+    prev.disabled = page === 0;
+    next.disabled = page === pages - 1;
+  };
+  prev.addEventListener("click", () => { if (page > 0) { page--; render(); } });
+  next.addEventListener("click", () => { if (page < pages - 1) { page++; render(); } });
+  render();
+
+  // 페이지 스와이프
+  let px = 0;
+  track.addEventListener("touchstart", (e) => { px = e.changedTouches[0].clientX; }, { passive: true });
+  track.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - px;
+    if (Math.abs(dx) > 50) {
+      if (dx < 0 && page < pages - 1) page++;
+      else if (dx > 0 && page > 0) page--;
+      render();
+    }
+  }, { passive: true });
+
+  // 라이트박스
+  const box = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lbImg");
+  const count = document.getElementById("lbCount");
+  let cur = 0;
+  const show = (i) => {
+    cur = (i + srcs.length) % srcs.length;
+    lbImg.src = srcs[cur];
+    count.textContent = `${cur + 1} / ${srcs.length}`;
+  };
+  track.addEventListener("click", (e) => {
+    const im = e.target.closest("img");
+    if (!im) return;
+    show(+im.dataset.i);
+    box.classList.add("open");
+    document.body.style.overflow = "hidden";
+  });
+  const close = () => { box.classList.remove("open"); document.body.style.overflow = ""; };
+  document.getElementById("lbClose").addEventListener("click", close);
+  document.getElementById("lbPrev").addEventListener("click", (e) => { e.stopPropagation(); show(cur - 1); });
+  document.getElementById("lbNext").addEventListener("click", (e) => { e.stopPropagation(); show(cur + 1); });
+  box.addEventListener("click", (e) => { if (e.target === box || e.target === lbImg) close(); });
+  document.addEventListener("keydown", (e) => {
+    if (!box.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") show(cur - 1);
+    if (e.key === "ArrowRight") show(cur + 1);
+  });
+  let sx = 0;
+  box.addEventListener("touchstart", (e) => { sx = e.changedTouches[0].clientX; }, { passive: true });
+  box.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 45) show(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+})();
+
+/* 스크롤 페이드인 */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("show"); io.unobserve(en.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll(".fade").forEach((el) => io.observe(el));
+
+/* 이스터에그: 푸터 문구를 3번 톡톡 → 개발자 편으로.
+   빛이 스치는 반짝임 + 깜빡이는 >_ 커서로 "눌러보고 싶게" 만든다. */
+(() => {
+  const el = document.getElementById("footerNames");
+  if (!el) return;
+  el.style.userSelect = "none";
+  el.style.webkitTapHighlightColor = "transparent";
+  el.style.cursor = "pointer";
+
+  // 배경 밝기로 반짝임 색을 정한다.
+  // (글자색으로 판단하면 흰 배경 테마에서 흰빛이 골라져 글자가 사라져 보인다)
+  let node = el, bg = "";
+  while (node && node !== document.documentElement) {
+    const c = getComputedStyle(node).backgroundColor;
+    if (c && !/^rgba\(0,\s*0,\s*0,\s*0\)$|transparent/.test(c)) { bg = c; break; }
+    node = node.parentElement;
+  }
+  const rgb = (bg.match(/\d+/g) || [255, 255, 255]).map(Number);
+  const lum = (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255;
+  const shine = lum < 0.5 ? "#ffffff" : "#d4a017";   // 어두운 배경=흰빛, 밝은 배경=금빛
+
+  const st = document.createElement("style");
+  st.textContent =
+    "@keyframes devblink{50%{opacity:0}}" +
+    "@keyframes devshine{0%{background-position:0 0}100%{background-position:166.667% 0}}" +
+    ".devtap{display:inline-block;position:relative}" +
+    ".devcur{display:inline-block;margin-left:6px;opacity:.75;" +
+      "font-family:ui-monospace,Menlo,Consolas,monospace;" +
+      /* 부모의 투명 채움을 물려받지 않도록 커서는 직접 칠한다 */
+      "-webkit-text-fill-color:currentColor;color:inherit;" +
+      "animation:devblink 1.15s steps(1) infinite}" +
+    "@supports ((-webkit-background-clip:text) or (background-clip:text)){" +
+      ".devtap{background-image:linear-gradient(100deg," +
+        "currentColor 38%," + shine + " 50%,currentColor 62%);" +
+      "background-size:250% 100%;" +   /* no-repeat 이면 덮이지 않는 글자가 투명해진다 */
+      "-webkit-background-clip:text;background-clip:text;" +
+      "-webkit-text-fill-color:transparent;" +
+      "animation:devshine 2.8s linear infinite}}" +
+    "@media (prefers-reduced-motion: reduce){" +
+      ".devtap{animation:none;-webkit-text-fill-color:currentColor}" +
+      ".devcur{animation:none}}";
+  document.head.appendChild(st);
+
+  // 문구 전체를 반짝임 대상으로 감싼다
+  const wrap = document.createElement("span");
+  wrap.className = "devtap";
+  while (el.firstChild) wrap.appendChild(el.firstChild);
+  const cur = document.createElement("span");
+  cur.className = "devcur";
+  cur.textContent = ">_";
+  cur.setAttribute("aria-hidden", "true");
+  wrap.appendChild(cur);
+  el.appendChild(wrap);
+
+  const NEED = 3;
+  let n = 0, last = 0;
+  el.addEventListener("click", () => {
+    const now = Date.now();
+    if (now - last > 1500) n = 0;
+    last = now;
+    n++;
+    if (n >= NEED) {
+      n = 0;
+      toast(">_ 개발자 편으로 이동합니다");
+      setTimeout(() => { location.href = "../dev/"; }, 900);
+    } else {
+      toast(">_ " + (NEED - n) + "번 더");
+    }
+  });
+})();
+</script>
+</body>
+</html>
