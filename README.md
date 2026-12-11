@@ -69,6 +69,8 @@ CC BY 곡은 출처 표기가 조건이라 각 테마 하단의 BGM 표기를 �
 
 ## English
 
+![Theme preview: the main Developer theme plus Starlight, Night Sea, Classic, Fairytale and Japan](docs/preview-en.jpg)
+
 **Mobile wedding invitation templates: 6 themes, one HTML file each, no build step.**
 Pick a theme, edit the `CONFIG` block at the top of its `index.html` (names, date, venue, accounts), swap the photos in `photos/`, and deploy for free on GitHub Pages.
 
