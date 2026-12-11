@@ -2,6 +2,8 @@
 
 ![테마 미리보기 — 메인 터미널 편과 별빛·이순신·클래식·동화·일본](docs/preview.jpg)
 
+**[English](#english)** · 한국어
+
 빌드도, 프레임워크도 없는 **HTML 한 파일짜리 모바일 청첩장**입니다.
 마음에 드는 테마를 골라 내용만 바꾸고 GitHub Pages로 무료 배포하세요.
 
@@ -64,3 +66,15 @@ CC BY 곡은 출처 표기가 조건이라 각 테마 하단의 BGM 표기를 �
 ## 라이선스
 
 코드는 [MIT](LICENSE)입니다. 클래식 테마는 [juhonamnam/wedding-invitation](https://github.com/juhonamnam/wedding-invitation)(MIT)을 참고했으며, 원저작권 고지는 LICENSE 하단에 있습니다. 음악 파일은 위 표의 라이선스를 따릅니다.
+
+## English
+
+**Mobile wedding invitation templates: 6 themes, one HTML file each, no build step.**
+Pick a theme, edit the `CONFIG` block at the top of its `index.html` (names, date, venue, accounts), swap the photos in `photos/`, and deploy for free on GitHub Pages.
+
+- **Developer (`dev/`)**: the main theme. Guests read the invitation by typing terminal commands (`info`, `dday`, `gallery`, `location`), with tab completion, hidden commands (`sudo`, `git log`, `matrix`) and a one-button runner game (`run`). The optional leaderboard needs a Firebase project; leave it empty and the leaderboard stays off.
+- **Starlight (`star/`)**, **Night sea (`sunsin/`)**, **Classic (`classic/`)**, **Fairytale (`dream/`)**, **Japan (`japan/`)**.
+- Included: calendar and D-day, gallery with lightbox, map links, account copy buttons, background music. Every track is CC BY or synthesized from public-domain pieces (see the music table above).
+- The UI text is in Korean, and map/navigation links target Korean services (Kakao, Naver, T map).
+
+Demo: https://naturalflavo.github.io/mobile-wedding-invitation/ · License: MIT
